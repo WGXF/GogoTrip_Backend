@@ -13,7 +13,7 @@ from functools import wraps
 places_admin_bp = Blueprint('places_admin', __name__, url_prefix='/api/admin/places')
 
 # Google API configuration
-GOOGLE_API_KEY = os.getenv('GOOGLE_MAPS_API_KEY', 'AIzaSyBtwosPLRjd7k1ztaAwTEVIIgIus3CMMvw')
+GOOGLE_API_KEY = os.getenv('GOOGLE_MAPS_API_KEY')
 GOOGLE_PLACES_AUTOCOMPLETE_URL = "https://maps.googleapis.com/maps/api/place/autocomplete/json"
 GOOGLE_PLACES_DETAILS_URL = "https://maps.googleapis.com/maps/api/place/details/json"
 GOOGLE_PLACES_TEXT_SEARCH_URL = "https://maps.googleapis.com/maps/api/place/textsearch/json"
@@ -508,4 +508,5 @@ def update_place(place_id):
         print(f"❌ [Update Error]: {str(e)}")
         import traceback
         traceback.print_exc()  # Print full error to console
+
         return jsonify({'error': str(e)}), 500
